@@ -52,3 +52,34 @@ Uses custom CSS utility classes (Tailwind-like) in `app/static/css/app.css`:
 - `GameSession` manages game state server-side
 - State persisted via signed cookies (itsdangerous)
 - HTMX handles partial page updates without full reloads
+
+## Design Guide
+
+### Visual Theme
+- **Dark Mode**: The UI uses a deep space-inspired dark background with layered gradients and subtle galaxy effects.
+- **Cyberpunk Neon Accents**: Neon green (#39ff14), cyan (#00fff7), and magenta (#ff00de) are used for glowing highlights, buttons, and headings.
+- **Panel/Surface**: Panels and cards use semi-transparent, dark backgrounds with neon glow borders and shadows for depth.
+
+### Typography
+- **Fonts**: Uses 'Orbitron', 'Audiowide', and 'Share Tech Mono' (Google Fonts) for a futuristic, cyberpunk feel.
+- **Headings**: Large, bold, and neon-glowing. Main title uses Orbitron/Audiowide.
+- **Body/Text**: Monospaced or geometric sans-serif for clarity and style.
+
+### Components
+- **Buttons**: Neon gradient backgrounds, bold text, glowing box-shadows, animated on hover.
+- **Bingo Board**: Each square is a dark panel with neon border; marked/winning squares glow in accent colors.
+- **Modals**: Centered, with strong neon border and animated bounce-in effect.
+
+### Effects & Motion
+- **Background**: Animated galaxy gradient overlay for depth and atmosphere.
+- **Glow**: Neon text and box-shadows on interactive elements.
+- **Micro-interactions**: Button hover/focus states, modal entrance animation.
+
+### CSS Utilities
+- Compose with project utility classes (see app/static/css/app.css)
+- Use `.neon`, `.neon-blue`, `.neon-pink`, `.btn-neon`, `.bg-panel` for theme elements
+
+### Best Practices
+- Avoid generic AI/boilerplate design. Commit to the theme.
+- Use CSS variables and utility classes for consistency.
+- Test in dark environments for contrast and readability.

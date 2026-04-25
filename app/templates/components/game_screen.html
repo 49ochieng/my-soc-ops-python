@@ -6,10 +6,10 @@
             hx-post="/reset"
             hx-target="#game-container"
             hx-swap="outerHTML"
-            class="text-gray-500 text-sm px-3 py-1.5 rounded active:bg-gray-100">
+            class="text-sm px-3 py-1.5 rounded neon-blue" style="background: rgba(24,28,47,0.7);">
             ← Back
         </button>
-        <h1 class="font-bold text-gray-900">Soc Ops</h1>
+        <h1 class="font-bold neon" style="font-family: 'Orbitron', 'Audiowide', sans-serif;">Soc Ops</h1>
         <div class="w-16"></div>
     </header>
 
@@ -21,6 +21,7 @@
     <!-- Bingo indicator -->
     {% if session.has_bingo %}
     <div class="bg-amber-100 text-amber-800 text-center py-2 font-semibold text-sm">
+        <div class="neon-pink text-center py-2 font-semibold text-sm" style="background: rgba(255,0,222,0.08);">
         🎉 BINGO! You got a line!
     </div>
     {% endif %}

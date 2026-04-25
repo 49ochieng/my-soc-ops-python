@@ -1,14 +1,98 @@
-html,
-body,
-#app {
+
+html, body, #app {
     height: 100%;
     margin: 0;
 }
 
 body {
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: 'Orbitron', 'Share Tech Mono', 'Audiowide', 'Segoe UI', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%), url('/static/img/galaxy-bg.jpg') center/cover no-repeat fixed;
+    color: #e0e7ef;
     -webkit-tap-highlight-color: transparent;
+    min-height: 100vh;
+    letter-spacing: 0.01em;
 }
+
+/* Cyberpunk Neon Glow */
+.neon {
+    color: #39ff14;
+    text-shadow: 0 0 8px #39ff14, 0 0 16px #39ff14, 0 0 32px #00fff7, 0 0 64px #00fff7;
+}
+.neon-pink {
+    color: #ff00de;
+    text-shadow: 0 0 8px #ff00de, 0 0 16px #ff00de, 0 0 32px #ff00de, 0 0 64px #ff00de;
+}
+.neon-blue {
+    color: #00fff7;
+    text-shadow: 0 0 8px #00fff7, 0 0 16px #00fff7, 0 0 32px #00fff7, 0 0 64px #00fff7;
+}
+
+/* Galaxy background overlay */
+.galaxy-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 20% 30%, #2b1055 0%, transparent 70%),
+                radial-gradient(ellipse at 80% 70%, #7597de 0%, transparent 80%),
+                linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+    opacity: 0.85;
+    animation: galaxy-move 30s linear infinite alternate;
+}
+
+@keyframes galaxy-move {
+    0% { background-position: 0% 0%, 100% 100%, 0% 0%; }
+    100% { background-position: 100% 100%, 0% 0%, 100% 100%; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    background: #181c2f;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #39ff14 0%, #00fff7 100%);
+    border-radius: 8px;
+}
+
+/* Card/Panel backgrounds */
+.bg-panel {
+    background: rgba(24, 28, 47, 0.95);
+    border: 1px solid #2c5364;
+    box-shadow: 0 0 24px 2px #00fff7a0, 0 0 4px 0 #39ff1480;
+}
+
+/* Button neon effect */
+.btn-neon {
+    background: linear-gradient(90deg, #39ff14 0%, #00fff7 100%);
+    color: #181c2f;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    box-shadow: 0 0 8px #39ff14, 0 0 16px #00fff7;
+    transition: box-shadow 0.2s, background 0.2s;
+}
+.btn-neon:hover, .btn-neon:focus {
+    box-shadow: 0 0 24px #39ff14, 0 0 32px #00fff7;
+    background: linear-gradient(90deg, #00fff7 0%, #39ff14 100%);
+}
+
+/* Utility overrides for dark theme */
+.bg-white, .bg-gray-50, .bg-gray-100 {
+    background: rgba(24, 28, 47, 0.95) !important;
+    color: #e0e7ef !important;
+}
+.text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600, .text-gray-500 {
+    color: #e0e7ef !important;
+}
+.border-gray-200, .border-gray-300 {
+    border-color: #2c5364 !important;
+}
+.shadow-sm, .shadow-xl {
+    box-shadow: 0 0 24px 2px #00fff7a0, 0 0 4px 0 #39ff1480 !important;
+}
+
+/* ...existing code... */
 
 /* Tailwind-like utility classes */
 .h-full { height: 100%; }
