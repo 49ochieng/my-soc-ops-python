@@ -1,25 +1,54 @@
 <div id="game-container">
-<div class="flex flex-col items-center justify-center min-h-full p-6 bg-gray-50">
-    <div class="text-center max-w-sm">
-        <h1 class="text-4xl font-bold neon mb-2" style="font-family: 'Orbitron', 'Audiowide', sans-serif;">Soc Ops</h1>
-        <p class="text-lg neon-blue mb-8" style="font-family: 'Share Tech Mono', monospace;">Social Bingo</p>
-
-        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200 mb-8">
-            <h2 class="font-semibold text-gray-800 mb-3">How to play</h2>
-            <ul class="text-left text-gray-600 text-sm space-y-2">
-                <li>• Find people who match the questions</li>
-                <li>• Tap a square when you find a match</li>
-                <li>• Get 5 in a row to win!</li>
-            </ul>
+    <div class="flex flex-col items-center justify-center min-h-full p-0 relative overflow-hidden">
+        <!-- Animated Neon Rings -->
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;">
+            <svg width="420" height="420" viewBox="0 0 420 420">
+                <circle cx="210" cy="210" r="120" fill="none" stroke="#00fff7" stroke-width="4" opacity="0.5">
+                    <animate attributeName="r" values="120;160;120" dur="6s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="210" cy="210" r="180" fill="none" stroke="#39ff14" stroke-width="2" opacity="0.3">
+                    <animate attributeName="r" values="180;210;180" dur="8s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="210" cy="210" r="80" fill="none" stroke="#ff00de" stroke-width="3" opacity="0.4">
+                    <animate attributeName="r" values="80;110;80" dur="5s" repeatCount="indefinite"/>
+                </circle>
+            </svg>
         </div>
-
-        <button
-            hx-post="/start"
-            hx-target="#game-container"
-            hx-swap="outerHTML"
-            class="w-full btn-neon py-4 px-8 text-lg">
-            Start Game
-        </button>
+        <div class="text-center max-w-md z-10 p-8 mt-8 bg-panel rounded-xl shadow-xl border border-gray-300 animate-[bounce_0.5s_ease-out]" style="backdrop-filter: blur(2px);">
+            <div class="flex justify-center gap-2 mb-2">
+                <span class="text-4xl" style="filter: drop-shadow(0 0 8px #00fff7);">🎲</span>
+                <span class="text-4xl" style="filter: drop-shadow(0 0 8px #ff00de);">🪐</span>
+                <span class="text-4xl" style="filter: drop-shadow(0 0 8px #39ff14);">🤩</span>
+            </div>
+            <h1 class="text-5xl font-bold neon mb-2" style="font-family: 'Orbitron', 'Audiowide', sans-serif; letter-spacing:0.04em;">Soc Ops</h1>
+            <p class="text-xl neon-blue mb-4" style="font-family: 'Share Tech Mono', monospace;">Social Bingo for the Galaxy</p>
+            <div class="mb-8">
+                <div class="flex justify-center gap-3 mb-2">
+                    <span class="text-2xl" style="filter: drop-shadow(0 0 6px #ff00de);">👫</span>
+                    <span class="text-2xl" style="filter: drop-shadow(0 0 6px #00fff7);">🕹️</span>
+                    <span class="text-2xl" style="filter: drop-shadow(0 0 6px #39ff14);">🌟</span>
+                </div>
+                <h2 class="font-semibold neon-pink mb-3 text-lg" style="font-family: 'Audiowide', 'Orbitron', sans-serif;">How to Play</h2>
+                <ul class="text-left text-sm space-y-2 mx-auto max-w-xs" style="color: #b2eaff;">
+                    <li><span class="mr-1">🔍</span>Find people who match the questions</li>
+                    <li><span class="mr-1">🟩</span>Tap a neon square when you find a match</li>
+                    <li><span class="mr-1">🏆</span>Get 5 in a row to win cosmic glory!</li>
+                </ul>
+            </div>
+            <button
+                hx-post="/start"
+                hx-target="#game-container"
+                hx-swap="outerHTML"
+                class="w-full btn-neon py-4 px-8 text-xl mb-2 animate-[bounce_0.5s_ease-out]"
+                style="box-shadow:0 0 32px #00fff7,0 0 8px #39ff14;">
+                <span class="mr-2">🚀</span>Start Your Mission!
+            </button>
+            <div class="mt-4 text-xs text-gray-400 flex items-center justify-center gap-2" style="font-family:'Share Tech Mono',monospace;opacity:0.7;">
+                <span class="neon-blue">v2.0</span>
+                <span>•</span>
+                <span style="filter: drop-shadow(0 0 4px #ff00de);">🎉</span>
+                <span>Play, Connect, Win</span>
+            </div>
+        </div>
     </div>
-</div>
 </div>
